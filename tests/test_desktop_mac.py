@@ -187,6 +187,7 @@ def test_the_pilot_pill_gets_its_picture_before_it_hides(as_mac, monkeypatch):
     and showed a black bar (Cheeto-ship-it, macOS 27)."""
     import types
 
+    pytest.importorskip("PIL")  # pilot_pill draws with Pillow
     calls = []
 
     class Win:
