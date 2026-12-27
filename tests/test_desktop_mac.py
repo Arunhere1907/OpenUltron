@@ -180,3 +180,30 @@ app.run()  # Quit ends the process at once (os._exit), so nothing runs after thi
     )
     assert out.returncode == 0, out.stderr
     assert "tray: Ultron: hearing you True hearing" in out.stdout
+
+
+def test_the_pilot_pill_gets_its_picture_before_it_hides(as_mac, monkeypatch):
+    """A hidden window's content is 1x1 on a Mac, so the picture landed below the pill
+    and showed a black bar (Cheeto-ship-it, macOS 27)."""
+    import types
+
+    calls = []
+
+    class Win:
+        def __init__(self, *a, **k): ...
+        def __getattr__(self, name):
+            return lambda *a, **k: calls.append(name)
+
+    tk = types.SimpleNamespace(Toplevel=Win, Label=Win)
+    monkeypatch.setattr(
+        ultron_desktop, "_mac_view", lambda *a: calls.append("_mac_view")
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "AppKit",
+        types.SimpleNamespace(NSApp=types.SimpleNamespace(windows=list)),
+    )
+    w = object.__new__(ultron_desktop.Widget)
+    w.root, w.SIZE, w.KEY = None, 96, "#010203"
+    w._pill_init(tk, 1440)
+    assert calls.index("_mac_view") < calls.index("withdraw")

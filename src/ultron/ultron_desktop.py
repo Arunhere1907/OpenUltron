@@ -1423,18 +1423,21 @@ class Widget:
         self.pill_label = tk.Label(self.pill, bg=self.KEY, bd=0, highlightthickness=0)
         self.pill_label.pack()
         self.pill.geometry(f"{w}x{h}+{(sw - w) // 2}+{round(10 * self.pill_k)}")
-        self.pill.withdraw()
         self.pill_shown = False
         self.pill_last: tuple = ()
-        self.pill.update_idletasks()
         if IS_MAC:
             import AppKit
 
+            # Before withdraw: a hidden window's content is 1x1, which put the picture
+            # 43 points below it and left a black bar (seen on macOS 27).
             self.mac_pill = _mac_view(self.pill, "Ultron Pilot", w, h)
+            self.pill.withdraw()
             for win in AppKit.NSApp.windows():
                 if win.title() == "Ultron Pilot":
                     win.setIgnoresMouseEvents_(True)
             return
+        self.pill.withdraw()
+        self.pill.update_idletasks()
         user32 = ctypes.windll.user32
         hwnd = user32.GetParent(self.pill.winfo_id())
         ex = user32.GetWindowLongW(hwnd, -20)  # GWL_EXSTYLE: layered, click-through
