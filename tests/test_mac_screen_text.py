@@ -8,7 +8,6 @@ from types import SimpleNamespace as NS
 import pytest
 
 from ultron.server import app_tracker, screen_text
-from ultron.server import desktop_control as dc
 
 mac_only = pytest.mark.skipif(sys.platform != "darwin", reason="needs macOS")
 
@@ -41,9 +40,14 @@ def test_ocr_sees_a_password_label():
     assert screen_text.asks_for_secret(screen_text.ocr(img))
 
 
+@pytest.mark.skipif(
+    sys.platform == "linux", reason="desktop_control needs Windows or macOS"
+)
 def test_a_retina_picture_is_measured_in_points(monkeypatch):
     """Pillow 13 returns two pixels a point: clicks landed twice as far away."""
     from PIL import Image, ImageGrab
+
+    from ultron.server import desktop_control as dc
 
     monkeypatch.setattr(dc, "_MAC", True)
     monkeypatch.setattr(dc, "_screen_size", lambda: (1470, 956), raising=False)
