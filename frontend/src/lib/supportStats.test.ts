@@ -11,12 +11,12 @@ describe('the bill', () => {
     const actions = [did('open_app'), did('open_website'), did('desktop_click'), did('web_search'), did('get_weather'), did('open_app', t - 40 * day)];
     const chat = [{ ts: t, role: 'user' }, { ts: t, role: 'ultron' }, { ts: t - 31 * day, role: 'ultron' }];
     expect(makeBill(actions, chat, now)).toEqual({
-      rows: [['Questions answered', '1'], ['Pilot steps', '1'], ['Apps and pages opened', '2'], ['Web searches', '1'], ['Other jobs done', '1']],
+      rows: [['Questions answered', '1'], ['Clicks and typing', '1'], ['Apps and pages opened', '2'], ['Web searches', '1'], ['Other jobs done', '1']],
       total: 6,
     });
   });
   it('says "+" when the log holds more than it returns', () => {
-    expect(makeBill(Array(500).fill(did('desktop_keys')), [], now).rows).toContainEqual(['Pilot steps', '500+']);
+    expect(makeBill(Array(500).fill(did('desktop_keys')), [], now).rows).toContainEqual(['Clicks and typing', '500+']);
   });
   it('shows itself only to someone it helped, every two weeks at most', () => {
     const kept = new Map<string, string>();

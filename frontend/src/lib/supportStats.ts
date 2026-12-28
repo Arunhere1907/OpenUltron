@@ -6,7 +6,7 @@ export type Bill = { rows: [string, string][]; total: number };
 
 const MOST = 500; // the newest lines each route returns; above that the bill says "500+"
 const KINDS: [string, RegExp][] = [
-  ['Pilot steps', /^desktop_|^browser_(click|type)/],
+  ['Clicks and typing', /^desktop_|^browser_(click|type)/],
   ['Apps and pages opened', /^(open_app|open_website|browser_open)$/],
   ['Web searches', /^web_search$/],
 ];
