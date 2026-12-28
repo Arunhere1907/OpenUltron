@@ -87,6 +87,7 @@ def _vapi_start(v: dict[str, str], number: str, message: str) -> str:
         "assistant": {
             "firstMessage": _opening(message),
             "maxDurationSeconds": MAX_MINUTES * 60,
+            "artifactPlan": {"recordingEnabled": False},  # Vapi records by default
             "model": {
                 "provider": "openai",
                 "model": "gpt-6-luna",

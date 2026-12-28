@@ -62,6 +62,8 @@ def test_every_service_calls_the_number_as_an_ai(name, sent, monkeypatch):
     assert NUMBER in text and "table for two" in text
     assert "this is an AI assistant" in text and "never claim to be human" in text
     assert all(url.startswith("https://") for _, url, _ in sent)
+    if name in ("bland", "vapi"):
+        assert "'record': False" in text or "'recordingEnabled': False" in text
     result = ai_calls.run("phone_call_result", {})
     assert result["untrusted"] == "a phone call"
     assert sent[-1][0] == "GET" and sent[-1][1].endswith("/c1")

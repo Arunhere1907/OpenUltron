@@ -15,6 +15,8 @@ Prices were read in December 2026. Check the service's own page before you sign 
 
 **On Android:** open Settings, AI phone calls. While the phone is linked to your PC, the PC makes the call with its own service.
 
+Ultron tells Bland and Vapi not to record, and to end a call after 5 minutes. With Vomyra, check both in your own account.
+
 You are responsible for following your country's rules on automated calls.
 
 ## Add a service for your country
@@ -34,7 +36,7 @@ Rules every service must keep:
 - One request places one call. No retries, no lists of numbers.
 - The address of the service is fixed in the code and starts with `https://`.
 - No new dependency: use `_send`, or `send` on Android.
-- Don't switch recording on.
+- Switch recording off where the service lets you. Some record by default.
 
 In the pull request, link the service's API documentation and say what you tested: a real call to your own phone, from start to transcript. Leave out your key, your phone number and the call id.
 

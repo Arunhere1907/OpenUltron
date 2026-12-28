@@ -52,6 +52,15 @@ describe('AI phone calls', () => {
     expect(send.mock.calls.every(([, url]) => String(url).startsWith('https://'))).toBe(true);
   });
 
+  it('asks Bland and Vapi not to record', async () => {
+    for (const [id, off] of [['bland', '"record":false'], ['vapi', '"recordingEnabled":false']]) {
+      const send = answer();
+      await callCommand(ASK, setup(id), send);
+      await callCommand('yes', setup(id), send);
+      expect(JSON.stringify(send.mock.calls)).toContain(off);
+    }
+  });
+
   it('says why a call failed, and never tries twice', async () => {
     const send = vi.fn(async () => { throw { message: '402' }; }); // how Android's plugins reject
     await callCommand(ASK, setup('bland'), send);

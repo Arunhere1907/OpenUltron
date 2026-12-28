@@ -47,7 +47,7 @@ export const CALL_SERVICES: Record<string, CallService> = {
       (await send('POST', 'https://api.vapi.ai/call', 'authorization', `Bearer ${k.key}`, {
         phoneNumberId: k.from,
         customer: { number },
-        assistant: { firstMessage: opening(message), maxDurationSeconds: MINUTES * 60, model: { provider: 'openai', model: 'gpt-6-luna', messages: [{ role: 'system', content: prompt(message) }] } },
+        assistant: { firstMessage: opening(message), maxDurationSeconds: MINUTES * 60, artifactPlan: { recordingEnabled: false }, model: { provider: 'openai', model: 'gpt-6-luna', messages: [{ role: 'system', content: prompt(message) }] } },
       })).id,
     result: async (send, k, id) => {
       const r = await send('GET', `https://api.vapi.ai/call/${id}`, 'authorization', `Bearer ${k.key}`);
