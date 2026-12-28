@@ -98,14 +98,25 @@ def test_a_yes_does_not_go_to_another_service(sent, monkeypatch):
     assert sent == []
 
 
-def test_a_timeout_never_dials_twice(monkeypatch):
+@pytest.mark.parametrize(
+    "answer",
+    [
+        httpx.ReadTimeout("slow"),
+        httpx.ReadError("line dropped"),
+        httpx.Response(504),
+        httpx.Response(200, text="<html>"),
+    ],
+)
+def test_an_unclear_answer_never_dials_twice(monkeypatch, answer):
     tries = []
 
-    def slow(*args, **kwargs):
+    def broken(*args, **kwargs):
         tries.append(1)
-        raise httpx.ReadTimeout("slow")
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
 
-    monkeypatch.setattr(httpx, "request", slow)
+    monkeypatch.setattr(httpx, "request", broken)
     prepared = ask()
     said = ai_calls.execute(prepared["action"], prepared["args"])
     assert "may have started" in said and tries == [1]

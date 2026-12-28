@@ -33,6 +33,8 @@ class Service:
 
 def _send(method: str, url: str, headers: dict[str, str], body: Any = None) -> Any:
     r = httpx.request(method, url, headers=headers, json=body, timeout=30)
+    if r.status_code >= 500:  # it broke halfway: nobody knows if it dialled
+        raise httpx.TransportError(f"the call service said {r.status_code}")
     if r.status_code >= 400:
         raise RuntimeError(f"the call service said {r.status_code}: {r.text[:200]}")
     return r.json()
@@ -282,10 +284,10 @@ def execute(action: str, args: dict[str, Any]) -> str:
     key, service, values = chosen
     try:
         call = service.start(values, args["number"], args["message"])
-    except httpx.TimeoutException:
+    except (httpx.TransportError, ValueError):  # ValueError: an answer that isn't JSON
         # The service may have dialled already, so never try again by ourselves.
         return (
-            f"{service.label} didn't answer in time. The call may have started: "
+            f"{service.label} didn't answer properly. The call may have started: "
             "check there before you try again."
         )
     _LAST.update(service=key, id=str(call))
