@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import threading
 from pathlib import Path
 from types import ModuleType
 from types import SimpleNamespace as NS
@@ -321,8 +322,18 @@ def test_the_voice_thread_starts_com_on_windows(monkeypatch):
 
     mouth = d.Mouth.__new__(d.Mouth)
     mouth.ready = NS(get=lambda: (_ for _ in ()).throw(Stop))
-    with pytest.raises(Stop):
-        mouth._loop()
+    raised = []
+
+    def voice_thread():  # a fresh thread, as in the app: pytest's own has COM set up
+        try:
+            mouth._loop()
+        except Stop:
+            raised.append(True)
+
+    t = threading.Thread(target=voice_thread)
+    t.start()
+    t.join(10)
+    assert raised
 
 
 def test_skips_the_macs_loopback_microphones(monkeypatch):
