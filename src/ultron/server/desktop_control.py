@@ -1023,8 +1023,8 @@ def _picture(win: Any) -> tuple[Any, tuple[int, int, int, int]] | None:
     finally:
         CURSOR["hidden"] = False
     size = (box[2] - box[0], box[3] - box[1])
-    # a Retina screen gives two pixels a point, and clicks are counted in points
-    return (img if img.size == size else img.resize(size)), box
+    # a Retina screen gives two pixels a point, and clicks are counted in points (Windows: already one)
+    return (img.resize(size) if _MAC and img.size != size else img), box
 
 
 def _read(win: Any) -> tuple[list[list[list]] | None, int, int]:
