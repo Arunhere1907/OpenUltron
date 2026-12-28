@@ -17,7 +17,8 @@ export function makeBill(actions: { ts: number; tool: string }[], chat: { ts: nu
   const answers = chat.filter((c) => c.ts >= since && c.role === 'ultron').length;
   const count = (n: number, capped: boolean) => (capped ? `${n}+` : `${n}`);
   const all = done.length >= MOST;
-  const rows: [string, string][] = [['Questions answered', count(answers, chat.length >= MOST)]];
+  // No line of nothing: a phone without a PC keeps no history to count.
+  const rows: [string, string][] = answers ? [['Questions answered', count(answers, chat.length >= MOST)]] : [];
   let other = done.length;
   for (const [name, tool] of KINDS) {
     const n = done.filter((a) => tool.test(a.tool)).length;

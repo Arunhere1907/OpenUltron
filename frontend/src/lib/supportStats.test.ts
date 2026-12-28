@@ -15,6 +15,9 @@ describe('the bill', () => {
       total: 6,
     });
   });
+  it('has no line of zero when nothing was counted (a phone without a PC)', () => {
+    expect(makeBill([], [], now)).toEqual({ rows: [], total: 0 });
+  });
   it('says "+" when the log holds more than it returns', () => {
     expect(makeBill(Array(500).fill(did('desktop_keys')), [], now).rows).toContainEqual(['Clicks and typing', '500+']);
   });

@@ -37,7 +37,7 @@ export function SupportBill({ bill, onClose, children }: { bill: Bill; onClose: 
         <div className="jv-receipt">
           <b>ULTRON</b>
           <p>Your month with me</p>
-          <dl>{bill.rows.map(row)}</dl>
+          {bill.rows.length > 0 && <dl>{bill.rows.map(row)}</dl>}
           <dl>{([['Ads shown', '0'], ['Your data sold', '0']] as [string, string][]).map(row)}</dl>
           <dl className="jv-owe">{row(['YOU OWE', `${way.sign}0`])}</dl>
           <p>Tip: up to you</p>
@@ -71,7 +71,7 @@ export function SupportBill({ bill, onClose, children }: { bill: Bill; onClose: 
                   Download QR
                 </button>
               )}
-              <button className={by === 'upi' && onPhone() ? 'jv-tip-go' : 'jv-reset'} onClick={() => void navigator.clipboard.writeText(way.id).then(() => setSaid(`Copied: ${way.id}`)).catch(() => setSaid(way.id))}>
+              <button className="jv-reset" onClick={() => void navigator.clipboard.writeText(way.id).then(() => setSaid(`Copied: ${way.id}`)).catch(() => setSaid(way.id))}>
                 Copy {way.idName}
               </button>
               <button className="jv-later" onClick={() => (setBy(by === 'upi' ? 'usdt' : 'upi'), setPick(-1), setSaid(''))}>
