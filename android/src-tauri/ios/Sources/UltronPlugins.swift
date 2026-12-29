@@ -75,8 +75,8 @@ class BrainPlugin: Plugin {
         let (bytes, res) = try await URLSession.shared.bytes(for: req, delegate: NoRedirect())
         let code = (res as? HTTPURLResponse)?.statusCode ?? 0
         if code != 200 { return invoke.reject("\(code)") }
-        for try await line in bytes.lines where !line.isEmpty { a.onData.send(["text": line]) }
-        a.onData.send(["end": true])  // through the channel: the result may overtake the last words
+        for try await line in bytes.lines where !line.isEmpty { a.onData.send(["text": line] as JsonObject) }
+        a.onData.send(["end": true] as JsonObject)  // through the channel: the result may overtake the last words
         invoke.resolve()
       } catch {
         invoke.reject(String(describing: type(of: error)))  // never the message: it may hold the address
@@ -352,7 +352,6 @@ class CommandPlugin: Plugin {
     }
   }
 
-  private let notifyOff = "Allow notifications for Ultron in Settings first."
 
   private func remind(_ text: String, _ when: UNNotificationTrigger, _ done: @escaping (Bool) -> Void) {
     let center = UNUserNotificationCenter.current()
@@ -402,6 +401,8 @@ class CommandPlugin: Plugin {
     }
   }
 }
+
+private let notifyOff = "Allow notifications for Ultron in Settings first."
 
 private func clock(_ h: Int, _ m: Int) -> String {
   "\(h % 12 == 0 ? 12 : h % 12):\(String(format: "%02d", m)) \(h < 12 ? "AM" : "PM")"
