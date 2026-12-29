@@ -7,7 +7,7 @@ afterEach(() => vi.restoreAllMocks());
 
 const smallest = (timeZone: string) => {
   vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
-  const html = renderToStaticMarkup(<SupportBill bill={{ rows: [], total: 0 }} onClose={() => undefined}>{null}</SupportBill>);
+  const html = renderToStaticMarkup(<SupportBill onClose={() => undefined}>{null}</SupportBill>);
   return /<small>([^<]*)<\/small>/.exec(html)?.[1];
 };
 
@@ -24,10 +24,10 @@ it('never shows a chai next to crypto, and shows both in India', () => {
 it('opens at every tap on Pilot, with the tips and the button to start', () => {
   const banner = (state: 'off' | 'ready') =>
     renderToStaticMarkup(
-      <SupportBill bill={{ rows: [], total: 0 }} title="Pilot is a premium feature. You get it free." onClose={() => undefined} foot={<PilotButton state={state} onStart={() => undefined} />}>
+      <SupportBill title="Pilot is a premium feature. You get it free." onClose={() => undefined} foot={<PilotButton state={state} onStart={() => undefined} />}>
         <PilotAbout state={state} onRun={() => undefined} />
       </SupportBill>,
     );
-  expect(banner('ready')).toMatch(/premium feature.*jv-tips.*support\/.*\.png.*Start Pilot/s);
+  expect(banner('ready')).toMatch(/premium feature.*support\/.*\.png.*jv-tips.*Start Pilot/s);
   expect(banner('off')).toContain('Open Android settings');
 });
