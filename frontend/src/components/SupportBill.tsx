@@ -16,7 +16,7 @@ const FOR = ['', 'a lunch', 'a dinner', 'a big help'];
 const inIndia = () => /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
 
 /** Your month with Ultron as a receipt that adds up to zero, and a tip if you like. */
-export function SupportBill({ bill, onClose, children }: { bill: Bill; onClose: () => void; children: ReactNode }) {
+export function SupportBill({ bill, title = 'Your bill is zero. It always will be.', onClose, foot, children }: { bill: Bill; title?: string; onClose: () => void; foot?: ReactNode; children: ReactNode }) {
   const [by, setBy] = useState<keyof typeof WAYS>(() => (inIndia() ? 'upi' : 'usdt'));
   const [pick, setPick] = useState(-1); // no amount is chosen for you
   const [said, setSaid] = useState('');
@@ -37,7 +37,7 @@ export function SupportBill({ bill, onClose, children }: { bill: Bill; onClose: 
   );
   return (
     <div className="jv-scrim jv-tour-scrim" onClick={onClose}>
-      <section className="jv-panel jv-bill" role="dialog" aria-modal="true" aria-label="Support Ultron" onClick={(e) => e.stopPropagation()}>
+      <section className={`jv-panel jv-bill ${foot ? 'jv-bill-footed' : ''}`} role="dialog" aria-modal="true" aria-label="Support Ultron" onClick={(e) => e.stopPropagation()}>
         <button className="jv-icon jv-bill-x" onClick={onClose} aria-label="Close" autoFocus>
           <X size={18} />
         </button>
@@ -50,7 +50,7 @@ export function SupportBill({ bill, onClose, children }: { bill: Bill; onClose: 
           <p>Tip: up to you</p>
         </div>
         <div className="jv-bill-ask">
-          <h2>Your bill is zero. It always will be.</h2>
+          <h2>{title}</h2>
           <p>One person builds me. If this month was worth something to you, leave a tip.</p>
           <div className="jv-tips" role="group" aria-label="Tip">
             {way.tips.map((n, i) => (
@@ -93,6 +93,7 @@ export function SupportBill({ bill, onClose, children }: { bill: Bill; onClose: 
             </button>
           </div>
         </div>
+        {foot && <div className="jv-bill-foot">{foot}</div>}
       </section>
     </div>
   );
