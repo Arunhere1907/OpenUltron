@@ -128,12 +128,13 @@ The same app builds for iOS (Swift side: `src-tauri/ios/`). Install it with a fr
 volume, media keys, Clock alarms). Until the public release it needs a supporter key (`EARLY.iphone` in
 `frontend/src/lib/early.ts`: set it to the release day and the app opens for everyone).
 
-Building needs a Mac with Xcode, Rust's `aarch64-apple-ios` target and CocoaPods:
+Building needs a Mac with Xcode, Rust's `aarch64-apple-ios` target and the Tauri CLI from cargo
+(`cargo install tauri-cli --version "~2.12" --locked`), so the Xcode project can call `cargo tauri`:
 
 ```
 cd frontend && npm run build:tauri
-cd ../android && ../frontend/node_modules/.bin/tauri ios init
-../frontend/node_modules/.bin/tauri ios build --no-sign --target aarch64
+cd ../android && cargo tauri ios init
+cargo tauri ios build --no-sign --target aarch64
 ```
 
 The unsigned `.ipa` is under `src-tauri/gen/apple/build/`; Sideloadly or AltStore signs it with the user's Apple ID.

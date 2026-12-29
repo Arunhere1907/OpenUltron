@@ -34,13 +34,17 @@ jobs:
           npm ci
           npm run build:tauri
 
+      # Installed with cargo, so the Xcode project calls `cargo tauri` (found on any Mac) to build the Rust part.
+      - name: Install the Tauri CLI
+        run: cargo install tauri-cli --version "~2.12" --locked
+
       - name: Make the Xcode project
         working-directory: android
-        run: ../frontend/node_modules/.bin/tauri ios init --ci
+        run: cargo tauri ios init --ci
 
       - name: Build the .ipa without signing
         working-directory: android
-        run: ../frontend/node_modules/.bin/tauri ios build --ci --no-sign --target aarch64
+        run: cargo tauri ios build --ci --no-sign --target aarch64
 
       - uses: actions/upload-artifact@v4
         with:
