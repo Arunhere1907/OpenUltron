@@ -5,7 +5,10 @@ import { useEffect, useState } from 'react';
 import { checkKey, savedKey, type License } from './license';
 
 /** feature -> the day it becomes free for everyone (about six weeks after it ships). */
-export const EARLY: Record<string, string> = {};
+export const EARLY: Record<string, string> = {
+  // The iPhone app needs a supporter key until its public release: set this to that day, and it opens for everyone.
+  iphone: '2099-01-01',
+};
 
 export const unlocked = (feature: string, supporter: License | null, now = Date.now(), early = EARLY) =>
   !(feature in early) || !!supporter || now >= Date.parse(early[feature]);

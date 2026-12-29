@@ -60,8 +60,11 @@ const DEFAULTS: PhoneLink = {
 export const isPhoneDevice = (userAgent: string, maxTouchPoints = 0): boolean =>
   /Android|iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
 
-/** The Android app, with its own voice, commands, Pilot and brains. */
-export const onNativePhone = (): boolean => isTauri() && /Android/i.test(navigator.userAgent);
+/** The iPhone (or iPad) app: the same HUD, but iOS allows no Pilot, no Gemma and no self-update. */
+export const onIosApp = (): boolean =>
+  isTauri() && !/Android/i.test(navigator.userAgent) && isPhoneDevice(navigator.userAgent, navigator.maxTouchPoints);
+/** The Android or iPhone app, with its own voice, commands and brains (Pilot on Android only). */
+export const onNativePhone = (): boolean => isTauri() && (/Android/i.test(navigator.userAgent) || onIosApp());
 /** The web app in a phone's browser or on its home screen. */
 export const onWebPhone = (): boolean =>
   !isTauri() && typeof navigator !== 'undefined' && isPhoneDevice(navigator.userAgent, navigator.maxTouchPoints);

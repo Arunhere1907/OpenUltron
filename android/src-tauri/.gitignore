@@ -1,2 +1,4 @@
 /target/
 /gen/schemas/
+/.tauri/
+/gen/apple/

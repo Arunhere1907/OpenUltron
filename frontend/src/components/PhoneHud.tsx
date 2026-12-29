@@ -3,7 +3,7 @@ import '@fontsource-variable/geist';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowUp, Camera, Crosshair, GraduationCap, MessageSquareText, Mic, Orbit, Pencil, PersonStanding, Play, Plus, Settings2, Square, Trash2, X } from 'lucide-react';
 import { MAIN, type Chats } from '../lib/chats';
-import { onNativePhone } from '../lib/phone';
+import { onIosApp, onNativePhone } from '../lib/phone';
 import { allowPilot } from '../lib/pilot';
 import { lessons, unlearn, type Lesson } from '../lib/teach';
 
@@ -119,7 +119,8 @@ export function PhoneHud(p: Parameters<typeof ChatBar>[0] & {
   onAsk: (s: string) => void;
 }) {
   const { phase, log } = p;
-  const native = onNativePhone(); // Pilot, lessons and the humanoid need the Android app
+  const native = onNativePhone(); // the humanoid and the PC-free tools need the phone app
+  const pilot = native && !onIosApp(); // Pilot and lessons need Android's Accessibility
   const chatRef = useRef<HTMLDivElement>(null);
   const [talked, setTalked] = useState(false); // since opening: old history isn't a headline
   useEffect(() => {
@@ -190,8 +191,8 @@ export function PhoneHud(p: Parameters<typeof ChatBar>[0] & {
       {!talked && !p.vision && (
         <div className="ph-ideas">
           <button onClick={p.onVision}><Camera size={16} aria-hidden /> Ask about what you see</button>
-          {native && <button onClick={p.onPilot}><Crosshair size={16} aria-hidden /> Pilot: I use your phone for you</button>}
-          {native && <button onClick={() => (p.onDraft(TEACH), document.getElementById('ph-input')?.focus())}><GraduationCap size={16} aria-hidden /> Teach me a task</button>}
+          {pilot && <button onClick={p.onPilot}><Crosshair size={16} aria-hidden /> Pilot: I use your phone for you</button>}
+          {pilot && <button onClick={() => (p.onDraft(TEACH), document.getElementById('ph-input')?.focus())}><GraduationCap size={16} aria-hidden /> Teach me a task</button>}
           {IDEAS.map((i) => <button key={i} onClick={() => p.onAsk(i)}>{i}</button>)}
         </div>
       )}

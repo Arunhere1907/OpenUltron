@@ -121,6 +121,23 @@ Say or type "let me teach you to turn on dark theme", open the app and do it onc
 
 It builds on [OpenPhoneUse](https://github.com/joungminsung/OpenPhoneUse) (MIT): see [CREDITS.md](CREDITS.md).
 
+## iPhone
+
+The same app builds for iOS (Swift side: `src-tauri/ios/`). Install it with a free Apple ID: see the
+[iPhone setup guide](../docs/getting-started/iphone.md), which also lists what iOS doesn't allow (Pilot, Gemma,
+volume, media keys, Clock alarms). Until the public release it needs a supporter key (`EARLY.iphone` in
+`frontend/src/lib/early.ts`: set it to the release day and the app opens for everyone).
+
+Building needs a Mac with Xcode, Rust's `aarch64-apple-ios` target and CocoaPods:
+
+```
+cd frontend && npm run build:tauri
+cd ../android && ../frontend/node_modules/.bin/tauri ios init
+../frontend/node_modules/.bin/tauri ios build --no-sign --target aarch64
+```
+
+The unsigned `.ipa` is under `src-tauri/gen/apple/build/`; Sideloadly or AltStore signs it with the user's Apple ID.
+
 ## Build
 
 Needs JDK 17, the Android SDK (platform 35, NDK 27) and Rust's Android targets.

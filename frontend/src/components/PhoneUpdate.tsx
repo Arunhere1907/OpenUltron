@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, Check, X } from 'lucide-react';
 import { errorText } from '../lib/brain';
-import { onNativePhone } from '../lib/phone';
+import { onIosApp, onNativePhone } from '../lib/phone';
 import { checkIsDue, download, findUpdate, install, lastFound, later, mayAsk, phoneApp, type Update } from '../lib/update';
 
 type Step = 'none' | 'checking' | 'newest' | 'found' | 'loading' | 'ready' | 'failed';
@@ -18,7 +18,7 @@ export function useUpdate(free: boolean) {
   const busy = useRef(false);
 
   const check = useCallback(async (byHand: boolean) => {
-    if (!onNativePhone() || busy.current) return;
+    if (!onNativePhone() || onIosApp() || busy.current) return; // iOS: reinstall through Sideloadly or AltStore
     busy.current = true;
     if (byHand) (setStep('checking'), setError(''));
     try {

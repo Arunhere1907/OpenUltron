@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, AudioLines, ChevronRight, CircleHelp, ExternalLink, Heart, KeyRound, MessageSquareText, Monitor, Palette, type LucideIcon } from 'lucide-react';
 import { cloudNames, errorText, openKeyPage } from '../lib/brain';
-import { onWebPhone, type PhoneLink } from '../lib/phone';
+import { onIosApp, onWebPhone, type PhoneLink } from '../lib/phone';
 import { NOTES, type Notes } from '../lib/releaseNotes';
 import type { License } from '../lib/license';
 import type { Settings } from '../pages/UltronPage';
@@ -87,6 +87,7 @@ type Props = {
 export function PhoneSettings(p: Props) {
   const { page, onPage: go, settings: s, update, link } = p;
   const web = onWebPhone(); // the PC has the AI and its keys
+  const ios = onIosApp(); // no Gemma or self-update on an iPhone
   const gemma = useGemma();
   const title = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLElement>(null);
@@ -131,7 +132,7 @@ export function PhoneSettings(p: Props) {
           <>
             <div className="pu ps-pu"><KeyStep link={link} onSave={p.onSave} /></div>
             <Card>
-              <Row name="Gemma on this phone" now={gemma?.state === 'ready' ? 'Ready, works without internet' : 'Private and free, no key. 2.5 GB'} onClick={() => go('gemma')} />
+              {!ios && <Row name="Gemma on this phone" now={gemma?.state === 'ready' ? 'Ready, works without internet' : 'Private and free, no key. 2.5 GB'} onClick={() => go('gemma')} />}
               <Row name="Another AI" now={link.cloudKey ? 'Key added' : 'Any service with an OpenAI-style address'} onClick={() => go('other')} />
             </Card>
           </>
@@ -253,7 +254,7 @@ export function PhoneSettings(p: Props) {
 
         {page === 'about' && (
           <>
-            {!web && <UpdateRow s={p.updates} />}
+            {!web && !ios && <UpdateRow s={p.updates} />}
             <Card>
               {!web && <Row name="What’s new" now="What changed in each version" onClick={() => go('notes')} />}
               <Row name="What you can say" now="Examples for everything Ultron does" onClick={() => go('help')} />

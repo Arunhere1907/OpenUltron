@@ -3,6 +3,16 @@ fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("android") {
         println!("cargo:rustc-link-arg=-Wl,-z,max-page-size=16384");
     }
+    // iPhone: the Swift plugins (ios/) build on Tauri's Swift API, found where the tauri crate says.
+    #[cfg(target_os = "macos")]
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("ios") {
+        let api = std::env::var("DEP_TAURI_IOS_LIBRARY_PATH").expect("tauri's Swift API");
+        std::fs::create_dir_all(".tauri").expect(".tauri");
+        let _ = std::fs::remove_file(".tauri/tauri-api");
+        std::os::unix::fs::symlink(api, ".tauri/tauri-api").expect("link tauri's Swift API");
+        println!("cargo:rerun-if-changed=ios/Sources");
+        tauri_utils::build::link_apple_library("UltronPlugins", "ios");
+    }
     // The plugins live in this app (Kotlin: VoicePlugin.kt, BrainPlugin.kt, PilotPlugin.kt, CommandPlugin.kt, UpdatePlugin.kt): declare
     // their commands so the HUD may call them (capabilities/default.json).
     let plugin = |commands: &'static [&'static str]| {

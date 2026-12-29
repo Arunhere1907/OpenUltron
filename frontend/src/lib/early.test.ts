@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { unlocked } from './early';
+import { EARLY, unlocked } from './early';
 
 const early = { guide: '2027-02-01' };
 const fan = { who: 'Asha', exp: '2099-12-31' };
@@ -10,6 +10,12 @@ describe('sponsorware', () => {
     expect(unlocked('guide', null, before, early)).toBe(false);
     expect(unlocked('guide', fan, before, early)).toBe(true);
     expect(unlocked('guide', null, Date.parse('2027-02-01'), early)).toBe(true);
+  });
+
+  it('keeps the iPhone app for supporters until its release day', () => {
+    expect(unlocked('iphone', null)).toBe(false);
+    expect(unlocked('iphone', fan)).toBe(true);
+    expect(unlocked('iphone', null, Date.parse(EARLY.iphone))).toBe(true);
   });
 
   it('leaves everything else free', () => {

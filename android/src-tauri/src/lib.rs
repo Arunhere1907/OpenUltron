@@ -1,15 +1,25 @@
-//! Open Ultron for Android. The HUD (frontend/) does the work; this shell adds
+//! Open Ultron for Android and iPhone. The HUD (frontend/) does the work; this shell adds
 //! the phone's own speech recognizer and voice (VoicePlugin.kt), since Android's
-//! WebView has no Web Speech API.
+//! WebView has no Web Speech API. On iOS, voice, brain and commands are Swift
+//! (ios/Sources/UltronPlugins.swift); Pilot and updates are Android only.
 
 use tauri::plugin::{Builder, TauriPlugin};
 use tauri::Runtime;
+
+#[cfg(target_os = "ios")]
+tauri::ios_plugin_binding!(init_plugin_ultronvoice);
+#[cfg(target_os = "ios")]
+tauri::ios_plugin_binding!(init_plugin_ultronbrain);
+#[cfg(target_os = "ios")]
+tauri::ios_plugin_binding!(init_plugin_ultroncommand);
 
 fn voice<R: Runtime>() -> TauriPlugin<R> {
     Builder::new("ultronvoice")
         .setup(|_app, _api| {
             #[cfg(target_os = "android")]
             _api.register_android_plugin("com.ultron.phone", "VoicePlugin")?;
+            #[cfg(target_os = "ios")]
+            _api.register_ios_plugin(init_plugin_ultronvoice)?;
             Ok(())
         })
         .build()
@@ -21,6 +31,8 @@ fn brain<R: Runtime>() -> TauriPlugin<R> {
         .setup(|_app, _api| {
             #[cfg(target_os = "android")]
             _api.register_android_plugin("com.ultron.phone", "BrainPlugin")?;
+            #[cfg(target_os = "ios")]
+            _api.register_ios_plugin(init_plugin_ultronbrain)?;
             Ok(())
         })
         .build()
@@ -43,6 +55,8 @@ fn command<R: Runtime>() -> TauriPlugin<R> {
         .setup(|_app, _api| {
             #[cfg(target_os = "android")]
             _api.register_android_plugin("com.ultron.phone", "CommandPlugin")?;
+            #[cfg(target_os = "ios")]
+            _api.register_ios_plugin(init_plugin_ultroncommand)?;
             Ok(())
         })
         .build()

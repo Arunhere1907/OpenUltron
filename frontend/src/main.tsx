@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import App from './App';
 import { UltronPage } from './pages/UltronPage';
+import { IosGate } from './components/IosGate';
 import { initApiBase } from './lib/api';
 import { onPhone } from './lib/phone';
 import { initAnalytics } from './lib/analytics';
@@ -44,7 +45,7 @@ initApiBase().finally(() => {
       <ErrorBoundary>
         <BrowserRouter>
           {/* The Android app is the Ultron HUD only: no desktop setup, dashboard or updater. */}
-          {onPhone() ? <UltronPage /> : <App />}
+          {onPhone() ? <IosGate><UltronPage /></IosGate> : <App />}
         </BrowserRouter>
       </ErrorBoundary>
     </StrictMode>,

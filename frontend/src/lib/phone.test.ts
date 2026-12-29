@@ -144,6 +144,9 @@ describe('on each device', () => {
     ['Android browser', ANDROID, {}, 'web'],
     ['iPad, which says it is a Mac', MAC, { touch: 5 }, 'web'],
     ['Android app', ANDROID, { app: true }, 'native'],
+    ['iPhone app', IPHONE, { app: true }, 'native'],
+    ['iPad app, which says it is a Mac', MAC, { app: true, touch: 5 }, 'native'],
+    ['Mac desktop app', MAC, { app: true }, 'pc'],
     ['Mac', MAC, {}, 'pc'],
     ['Windows', WINDOWS, {}, 'pc'],
     ['Windows with a touch screen', WINDOWS, { touch: 10 }, 'pc'],
@@ -151,6 +154,7 @@ describe('on each device', () => {
   ])('%s', async (_, ua, o, is) => {
     const p = await device(ua, o);
     expect([p.onWebPhone(), p.onNativePhone(), p.onPhone()]).toEqual([is === 'web', is === 'native', is !== 'pc']);
+    expect(p.onIosApp()).toBe(is === 'native' && ua !== ANDROID); // no Pilot, Gemma or self-update there
   });
 
   it('never tells the PC that a phone’s microphone is the HUD listening', async () => {

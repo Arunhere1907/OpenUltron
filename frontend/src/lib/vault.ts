@@ -32,7 +32,8 @@ export const onPhoneApp = (): boolean =>
   typeof window !== 'undefined' &&
   !!(window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ &&
   typeof navigator !== 'undefined' &&
-  /Android/i.test(navigator.userAgent);
+  // Android Keystore, or the iOS Keychain (UltronPlugins.swift); an iPad's app says it is a Mac.
+  (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 
 let cache: { linkSecrets: LinkSecrets; pcKeys: VaultPcKeys } = { linkSecrets: {}, pcKeys: {} };
 let keystoreWritable = true;

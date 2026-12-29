@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+**Ultron as an iPhone app (early access).** The phone app now builds for iOS too: the same HUD,
+linked to your PC or standalone with your own AI keys, kept in the iOS Keychain. Install it
+with your own free Apple ID through Sideloadly or AltStore, and reinstall every 7 days.
+Until its public release it needs a supporter key. Pilot, Gemma, volume and media keys don't
+exist on iPhone: iOS allows no app to do them. See the [iPhone setup guide](docs/getting-started/iphone.md).
+
 **Ultron on an iPhone, or any phone's browser.** The PC now serves a web app for the
 phone: talk, type and show it your camera, and the PC answers. In Settings, **Phone**,
 press **Pair my phone** and open the web app's code with the phone's camera. Only the
