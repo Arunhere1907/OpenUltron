@@ -1,4 +1,4 @@
-// swift-tools-version:5.5
+// swift-tools-version:5.9
 // The iPhone side of the Ultron phone app (src/lib.rs registers it on iOS; build.rs links it).
 
 import PackageDescription
