@@ -9,7 +9,7 @@ const UPI = 'openultron@ybl';
 const USDT = '0x0FCC9898c5b9a3AC2961a05bAcd983405F3Bc584';
 export const WAYS = {
   upi: { sign: '₹', tips: ['51', '201', '501', '1,001'], cups: ['a chai', 'चाय', 'a coffee', 'কফি', 'चहा', 'காபி', 'ચા', 'టీ'], id: UPI, idName: 'UPI ID', other: 'Outside India? Tip with crypto', qr: '/support/upi.png', alt: 'UPI QR code' },
-  usdt: { sign: '$', tips: ['3', '10', '25', '50'], cups: ['a coffee', 'un café', 'ein Kaffee', 'コーヒー', 'un caffè', '커피', 'кофе', '咖啡', 'قهوة'], id: USDT, idName: 'address', other: 'In India? Tip with UPI', qr: '/support/usdt-erc20.png', alt: 'QR code for the USDT (ERC-20) address' },
+  usdt: { sign: '$', tips: ['5', '10', '25', '50'], cups: ['a coffee', 'un café', 'ein Kaffee', 'コーヒー', 'un caffè', '커피', 'кофе', '咖啡', 'قهوة'], id: USDT, idName: 'address', other: 'In India? Tip with UPI', qr: '/support/usdt-erc20.png', alt: 'QR code for the USDT (ERC-20) address' },
 };
 const FOR = ['', 'a lunch', 'a dinner', 'a big help'];
 // The smallest tip is one cup, in the words of the people who see it (cups above).
