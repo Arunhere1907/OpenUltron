@@ -12,7 +12,7 @@ import { isBargeIn, isPastEcho, shouldBargeIn, STOP_WORDS } from '../lib/echo';
 import { afterReply, backoff, BANNER, isDown, type Refusal } from '../lib/refusal';
 import { checkNoAudio, checkOwnerPcm, ignoredNote, isIgnoredNote, type Verdict } from '../lib/voiceCheck';
 import { SupportBill } from '../components/SupportBill';
-import { checkTip, tipShown } from '../lib/supportStats';
+import { tipDue, tipShown } from '../lib/supportStats';
 import { finishedPauseMs, firstClause, oneAtATime, onlyEnglish, ringSlice, soundsFinished, sttLanguage, toWav16k, type Ring } from '../lib/utterance';
 import { shouldAutoStartMic, transcriptStandbyHint } from '../lib/handsFree';
 import { useSupporter } from '../lib/early';
@@ -307,9 +307,6 @@ export function UltronPage() {
   // The tip pop-up. On the PC it shows itself once a day (tipDue); a phone only shows it when asked.
   const [support, setSupport] = useState(false);
   const openSupport = () => setSupport(true);
-  useEffect(() => {
-    if (!onPhone()) void checkTip().then((due) => due && setSupport(true));
-  }, []);
   const closeSupport = () => (tipShown(), setSupport(false));
   const voiceSetupSeen = useRef(-1); // -1: not polled yet
   // Vision mode: the webcam fills the screen and each question carries one frame.
@@ -378,6 +375,10 @@ export function UltronPage() {
     return () => clearTimeout(quiet);
   }, [flying, phase]);
   const [log, setLog] = useState<Line[]>([]);
+  // Looks again whenever the chat grows: at the start Ultron's server may not answer yet. Never over an answer or Pilot.
+  useEffect(() => {
+    if (!onPhone() && phase !== 'thinking' && phase !== 'speaking' && !pilot && tipDue(log)) setSupport(true);
+  }, [log, phase, pilot]);
   const [chats, setChats] = useState<Chats>(readChats); // the phone's saved chats
   const [errorReport, setErrorReport] = useState<ErrorReportInput | null>(null);
   // Phone app: 'synced' = the PC answers (its brain, voice, history); else 'standalone'.
@@ -2410,6 +2411,7 @@ export function UltronPage() {
           <a className="jv-reset" href={`https://${REPO}`} target="_blank" rel="noopener noreferrer">
             ⭐ Star on GitHub
           </a>
+          <Instagram className="jv-reset" />
           <PilotAbout state={pilotCard} onRun={(task) => (setPilotCard(null), ask(task))} />
         </SupportBill>
       )}
