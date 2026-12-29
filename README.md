@@ -17,6 +17,8 @@
 
 **$0. Windows 10/11 and Android. No subscription, no account with us.**
 
+**18,000+ Android downloads.** The PC version was copied from GitHub by **68,000+ people and computers** in two weeks (GitHub's count, December 2026).
+
 [![Stars](https://img.shields.io/github/stars/codeWithNitish01/OpenUltron?style=social)](https://github.com/codeWithNitish01/OpenUltron/stargazers)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green)](LICENSE)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)](#on-your-pc-windows)
