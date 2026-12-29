@@ -3207,6 +3207,7 @@ version = "1.0.1"
 dependencies = [
  "tauri",
  "tauri-build",
+ "tauri-utils",
 ]
 
 [[package]]
