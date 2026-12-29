@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import sys
-import threading
 from pathlib import Path
 from types import ModuleType
 from types import SimpleNamespace as NS
@@ -317,23 +316,18 @@ def test_orb_and_pilot_pill_draw_with_tk(monkeypatch):
 
 @pytest.mark.skipif(sys.platform != "win32", reason="COM is Windows'")
 def test_the_voice_thread_starts_com_on_windows(monkeypatch):
+    import comtypes
+
     class Stop(Exception):
         pass
 
+    calls = []  # recorded, not run: conftest sets COM to multithreaded, the app doesn't
+    monkeypatch.setattr(comtypes, "CoInitialize", lambda: calls.append(True))
     mouth = d.Mouth.__new__(d.Mouth)
     mouth.ready = NS(get=lambda: (_ for _ in ()).throw(Stop))
-    raised = []
-
-    def voice_thread():  # a fresh thread, as in the app: pytest's own has COM set up
-        try:
-            mouth._loop()
-        except Stop:
-            raised.append(True)
-
-    t = threading.Thread(target=voice_thread)
-    t.start()
-    t.join(10)
-    assert raised
+    with pytest.raises(Stop):
+        mouth._loop()
+    assert calls
 
 
 def test_skips_the_macs_loopback_microphones(monkeypatch):
