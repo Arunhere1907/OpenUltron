@@ -181,7 +181,7 @@ class VoicePlugin: Plugin, AVSpeechSynthesizerDelegate {
     stopListening()
     do {
       let session = AVAudioSession.sharedInstance()
-      try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .duckOthers])
+      try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .duckOthers])  // .measurement made replies quiet
       try session.setActive(true, options: .notifyOthersOnDeactivation)
       let req = SFSpeechAudioBufferRecognitionRequest()
       req.shouldReportPartialResults = true
@@ -221,6 +221,14 @@ class VoicePlugin: Plugin, AVSpeechSynthesizerDelegate {
     recognition?.cancel()
     recognition = nil
     request = nil
+    loud()
+  }
+
+  /** Replies (ours, and the PC's voice in the web view) at full media volume on the speaker. */
+  private func loud() {
+    let session = AVAudioSession.sharedInstance()
+    try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+    try? session.setActive(true)
   }
 
   @objc public func speak(_ invoke: Invoke) throws {
@@ -232,7 +240,7 @@ class VoicePlugin: Plugin, AVSpeechSynthesizerDelegate {
       ?? AVSpeechSynthesisVoice(language: lang)
     line.rate = Float(min(max(Double(AVSpeechUtteranceDefaultSpeechRate) * (a.rate ?? 1), 0.1), 1))
     DispatchQueue.main.async {
-      try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+      self.loud()
       self.speaking[ObjectIdentifier(line)] = invoke
       self.voice.speak(line)
     }

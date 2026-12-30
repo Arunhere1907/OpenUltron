@@ -177,6 +177,16 @@ def test_omniroute_that_answers_garbage_counts_as_down(monkeypatch):
     assert ultron_brain._omniroute_models() is None
 
 
+def test_omniroute_with_a_locked_model_list_still_answers(monkeypatch):
+    """Newer OmniRoute wants a key for /models but not for chat: it is up."""
+    monkeypatch.setattr(
+        ultron_brain.httpx,
+        "get",
+        lambda url, **kw: httpx.Response(401, request=httpx.Request("GET", url)),
+    )
+    assert ultron_brain._omniroute_models() == [ultron_brain.CLOUD_MODEL]
+
+
 def test_the_probe_never_hangs_the_hud(monkeypatch):
     """The HUD polls this: a dead port must fail fast, not hold the stats card."""
     seen = {}

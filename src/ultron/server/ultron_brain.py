@@ -3087,6 +3087,8 @@ def _omniroute_models() -> list[str] | None:
     """
     try:
         r = httpx.get(f"{OMNIROUTE}/models", timeout=httpx.Timeout(2.0, connect=0.6))
+        if r.status_code == 401:  # newer OmniRoute locks its model list; chat stays open
+            return [CLOUD_MODEL]
         r.raise_for_status()
         models = [m.get("id", "") for m in r.json()["data"]]
     except (httpx.HTTPError, ValueError, AttributeError, TypeError, KeyError):
