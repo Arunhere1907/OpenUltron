@@ -59,6 +59,8 @@ def test_phone_needs_key_everywhere(client):
     key = client.post("/v1/ultron/phone", headers=LOCAL).json()["key"]
     good = {**PHONE, "x-ultron-phone": key}
     assert client.get("/v1/ultron/history", headers=good).status_code == 200
+    iphone = {**good, "origin": "tauri://localhost"}  # the iPhone app's webview
+    assert client.get("/v1/ultron/history", headers=iphone).status_code == 200
     for path in ("/v1/chat/completions", "/v1/speech/transcribe"):
         assert client.post(path, headers=good).status_code == 200
     # The rest of the desktop API stays on the PC, also with the key.
