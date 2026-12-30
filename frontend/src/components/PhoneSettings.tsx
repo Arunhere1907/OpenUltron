@@ -267,7 +267,7 @@ export function PhoneSettings(p: Props) {
         )}
         {page === 'help' && (
           <Card>
-            {HELP.filter(([name]) => !web || WEB_HELP.includes(name)).map(([name, text, say]) => (
+            {HELP.filter(([name]) => (!web || WEB_HELP.includes(name)) && !(ios && name === 'Let it use your apps')).map(([name, text, say]) => (
               <div key={name} className="ps-text">
                 <b>{name}</b>
                 <p>{text}</p>

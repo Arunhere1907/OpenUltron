@@ -29,7 +29,7 @@ export function IosGate({ children }: { children: ReactNode }) {
         <div style={{ width: 72, height: 72, margin: '0 auto 20px', borderRadius: '50%', background: 'radial-gradient(circle, #ff3b3b 0%, #7a0d0d 55%, transparent 72%)', boxShadow: '0 0 40px #ff2a2a66' }} />
         <h1 style={{ fontSize: 22, margin: '0 0 8px', letterSpacing: 2 }}>EARLY ACCESS</h1>
         <p style={{ color: '#9a9aa2', margin: '0 0 20px', lineHeight: 1.5 }}>
-          Ultron for iPhone reaches supporters first, then turns free for everyone. Paste your supporter key.
+          Ultron for iPhone reaches supporters first, then turns free for everyone. Pilot (Ultron using your apps) is Android-only: iOS doesn’t allow it. Paste your supporter key.
         </p>
         <textarea
           value={key}

@@ -201,7 +201,7 @@ export function PhoneHud(p: Parameters<typeof ChatBar>[0] & {
         <button type="button" className={`ph-ico ${p.vision ? 'on' : ''}`} onClick={p.onVision} aria-pressed={p.vision} aria-label={p.vision ? 'Close the camera' : 'Open the camera'}>
           <Camera size={22} />
         </button>
-        {native && (
+        {pilot && (
           <button type="button" className={`ph-ico ${p.pilot ? 'on' : ''}`} onClick={p.onPilot} aria-pressed={p.pilot} aria-label={p.pilot ? 'Switch Pilot off' : 'Switch Pilot on'}>
             <Crosshair size={22} />
           </button>

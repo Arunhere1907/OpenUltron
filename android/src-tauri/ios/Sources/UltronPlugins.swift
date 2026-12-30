@@ -195,7 +195,7 @@ class VoicePlugin: Plugin, AVSpeechSynthesizerDelegate {
         if answered { return }
         answered = true
         self.stopListening()
-        if let text = text { invoke.resolve(["text": text]) } else { invoke.reject("I didn't catch that") }
+        invoke.resolve(["text": text ?? ""])  // silence is '', as on Android: the HUD listens again
       }
       recognition = ears.recognitionTask(with: req) { result, error in
         DispatchQueue.main.async {
