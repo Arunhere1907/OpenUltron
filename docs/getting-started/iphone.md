@@ -4,7 +4,7 @@ Ultron as an app on your iPhone, installed with your own free Apple ID. No paid 
 
 **Set up:** [What you need](#what-you-need) · [1. Get the app file](#1-get-the-app-file) · [2. Install Sideloadly](#2-install-sideloadly-on-your-computer) · [3. Install Ultron](#3-install-ultron-on-the-iphone) · [4. Trust it](#4-trust-the-app-and-turn-on-developer-mode) · [5. Supporter key](#5-enter-your-supporter-key) · [6. Choose an AI](#6-choose-how-ultron-thinks)
 
-**Keep it working:** [Every 7 days](#every-7-days-reinstall) · [AltStore instead](#altstore-instead-of-sideloadly)
+**Keep it working:** [Every 7 days](#every-7-days-reinstall) · [Updates with one tap (SideStore)](#updates-with-one-tap-sidestore) · [AltStore instead](#altstore-instead-of-sideloadly)
 
 **Know it:** [What works on iPhone](#what-works-on-iphone) · [Privacy](#what-leaves-your-iphone) · [Fix a problem](#fix-a-problem)
 
@@ -117,6 +117,21 @@ Your chats, settings, supporter key and AI keys stay. With a *different* Apple I
 
 A free Apple ID can have 3 sideloaded apps at a time.
 
+## Updates with one tap (SideStore)
+
+[SideStore](https://sidestore.io) signs apps on the iPhone itself. Once it is set up, new versions of Ultron come from our GitHub with one tap, and it renews the 7 days by itself. No computer after the setup.
+
+1. Set up SideStore once, with your computer, by its official guide: [docs.sidestore.io](https://docs.sidestore.io). Sign in with the same Apple ID.
+   **Check:** SideStore opens on the iPhone and shows **My Apps**.
+2. In SideStore, open **Sources** > **+** and paste:
+   `https://github.com/codeWithNitish01/OpenUltron/releases/download/ios-early/sidestore.json`
+   **Check:** "Ultron (early access)" is in the list.
+3. Open it and tap **Get** (or **Free**) next to Ultron. Delete the Ultron you put on with Sideloadly first, or the free Apple ID may run out of app slots.
+   **Check:** Ultron is in **My Apps** with a date 7 days ahead.
+4. Paste your supporter key again, as in [step 5](#5-enter-your-supporter-key).
+
+When a new version is out, **My Apps** shows **Update** next to Ultron: tap it. Your chats and settings stay.
+
 ## AltStore instead of Sideloadly
 
 [AltStore](https://altstore.io) can renew the app by itself over Wi-Fi, while your computer is on and running AltServer.
@@ -148,7 +163,7 @@ Ultron on iPhone is the same HUD and brain as on Android. iOS is stricter about 
 | Open Wi-Fi, Bluetooth or other Settings pages | No. iOS opens only Ultron's own settings page |
 | Pilot (Ultron taps other apps for you) and Teach a task | No. iOS lets no app read or tap other apps' screens |
 | Gemma on the phone (offline AI) | Not yet |
-| Updates by itself | No. Reinstall the newer `.ipa` with Sideloadly or AltStore |
+| Updates by itself | Not by itself: one tap in [SideStore](#updates-with-one-tap-sidestore), or reinstall the newer `.ipa` with Sideloadly |
 | Save the UPI QR to Photos | Take a screenshot instead |
 
 Some of the "No" rows can be done with Apple's own **Shortcuts** app (alarms, volume, Focus), outside Ultron. Ultron doesn't start Shortcuts for you yet.

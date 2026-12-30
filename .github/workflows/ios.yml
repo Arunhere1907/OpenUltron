@@ -8,7 +8,7 @@ on:
     paths: ['android/**', 'frontend/**', '.github/workflows/ios.yml']
 
 permissions:
-  contents: read
+  contents: write  # only to refresh the ios-early pre-release, once it exists
 
 jobs:
   ipa:
@@ -44,7 +44,8 @@ jobs:
 
       - name: Build the .ipa without signing
         working-directory: android
-        run: cargo tauri ios build --ci --no-sign --target aarch64
+        # The run number is the build number: SideStore offers an update when it grows.
+        run: cargo tauri ios build --ci --no-sign --target aarch64 --config '{"bundle":{"iOS":{"bundleVersion":"${{ github.run_number }}"}}}'
 
       - uses: actions/upload-artifact@v4
         with:
@@ -52,3 +53,16 @@ jobs:
           path: android/src-tauri/gen/apple/build/**/*.ipa
           if-no-files-found: error
           retention-days: 14
+
+      # SideStore reads sidestore.json and installs Ultron.ipa from the ios-early pre-release.
+      # Nothing is published until Nitish has made that pre-release himself.
+      - name: Refresh the SideStore download
+        if: github.ref == 'refs/heads/feat/ios'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_number }}
+        run: |
+          gh release view ios-early >/dev/null 2>&1 || { echo "No ios-early pre-release yet"; exit 0; }
+          cp "$(find android/src-tauri/gen/apple/build -name '*.ipa' | head -1)" Ultron.ipa
+          node android/sidestore-source.mjs Ultron.ipa "$RUN" > sidestore.json
+          gh release upload ios-early Ultron.ipa sidestore.json --clobber
